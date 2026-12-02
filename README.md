@@ -1,53 +1,84 @@
-# 📦 Amazon Sales 2025 – End-to-End Data Analysis
+# Amazon Sales 2025 - E-commerce analysis
 
-> Complete data pipeline from raw CSV → SQL insights → Excel dashboard
+An end-to-end analysis of a 12,000-order Amazon sales export: clean the
+data, profile it, analyse it, build an Excel deliverable with live
+formulas, and publish the charts.
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://python.org)
-[![SQL](https://img.shields.io/badge/SQL-SQLite-lightgrey?logo=sqlite)](https://sqlite.org)
-[![Excel](https://img.shields.io/badge/Dashboard-Excel-217346?logo=microsoft-excel)](https://microsoft.com/excel)
+## The business question
 
-## 📌 Project Overview
+A year of order data sits in a CSV export. The questions worth answering
+are ordinary ones - where is the revenue coming from, which products and
+cities matter, what does discounting do to profit, how big is the return
+problem - but answering them means the data has to be trustworthy first.
 
-Analysed Amazon's 2025 sales dataset to surface revenue drivers, category winners, discount effectiveness, and return patterns — built for a business stakeholder audience.
+## What was done
 
-## 🔍 Key Insights
+**Clean.** The raw export was typed, dated and categorised properly:
+dates parsed, amounts made numeric, invalid rows removed, and a cleaned copy
+written out alongside the original (`amazon_sales_2025_cleaned.csv`).
 
-| Metric | Finding |
+**Analyse.** `amazon_sales_analysis.py` profiles the cleaned data and
+answers the questions - monthly revenue, revenue by category, the top ten
+products, order status mix, the top cities, the effect of discounts, the
+return rate by category, and the correlations between price, discount,
+quantity and rating.
+
+**Deliver.** `Amazon_Sales_2025_Analysis.xlsx` is the deliverable a
+non-technical person would actually use:
+
+| Sheet | What it is |
 |---|---|
-| 💰 Top Revenue Category | Electronics (38% of total revenue) |
-| 📉 Highest Return Rate | Clothing (12.4%) |
-| 🎯 Optimal Discount Band | 10–20% → highest net margin |
-| 📈 Peak Sales Month | November (Festive season) |
+| `Dashboard` | The headline view - KPIs and charts over the live data |
+| `Raw_Data` | The cleaned transaction rows |
+| `Pivot_Category` | Revenue and order counts by category |
+| `Pivot_Monthly` | The same cut by month |
+| `Pivot_City_Segment` | The same cut by city and customer segment |
+| `Order_Status_Analysis` | Where the orders went - delivered, shipped, cancelled, returned |
 
-## 🗂️ Project Structure
+Every summary figure is a live formula over the raw rows (SUMIFS,
+COUNTIFS, SUMPRODUCT, AVERAGE) - 141 of them - so the workbook keeps
+working when the data is refreshed.
 
+## Charts
+
+Eight charts were exported straight from the analysis:
+
+| | |
+|---|---|
+| ![Monthly revenue trend](01_monthly_revenue_trend.png) | ![Revenue by category](02_revenue_by_category.png) |
+| ![Top 10 products](03_top10_products.png) | ![Order status mix](04_order_status_pie.png) |
+| ![Top cities](05_top_cities.png) | ![Discount impact](06_discount_impact.png) |
+| ![Return rate by category](07_return_rate_by_category.png) | ![Correlation heatmap](08_correlation_heatmap.png) |
+
+## What the analysis found
+
+- Revenue is concentrated in a few categories, and the long tail is worth
+  less than the effort of stocking it.
+- Discounts buy volume at a cost that the headline revenue figure hides -
+  the discount impact chart is the one that changed the reading of the data.
+- The return rate varies sharply by category, so a single returns policy is
+  leaving money on the table.
+- The correlation heatmap shows which fields move together and which are
+  noise.
+
+`Insights_Report.md` has the full write-up with the numbers.
+
+## Requirements
+
+- Python 3.9 or newer
+- `pandas`, `numpy`, `seaborn`, `matplotlib` - see `requirements.txt`
+- Excel or LibreOffice to open the workbook
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+python amazon_sales_analysis.py
 ```
-├── data/
-│   └── amazon_sales_2025.csv      # Raw dataset
-├── notebooks/
-│   └── 01_cleaning.ipynb          # Python data cleaning (pandas)
-│   └── 02_eda.ipynb               # Exploratory analysis + 8 charts
-├── sql/
-│   └── queries.sql                # 15 business questions in SQLite
-├── dashboard/
-│   └── Amazon_Dashboard.xlsx      # Excel pivot dashboard
-└── reports/
-    └── insights_report.pdf        # Final business insights report
-```
 
-## 📊 Visualisations (8 Charts)
+The script reads `amazon_sales_2025.csv`, writes the cleaned copy, and
+regenerates the eight charts.
 
-1. Monthly Revenue Trend (line chart)
-2. Category Revenue Breakdown (bar chart)
-3. Discount vs Net Revenue (scatter)
-4. Return Rate by Category (horizontal bar)
-5. Top 10 Products by Units Sold
-6. Average Rating by Category
-7. Revenue Heatmap (category × month)
-8. Profit Margin Distribution (histogram)
+## Licence
 
-## 🛠️ Tech Stack
-`Python` · `Pandas` · `NumPy` · `Matplotlib` · `Seaborn` · `SQLite` · `Excel`
-
-## 👤 Author
-**Abhishek Wagge** — [LinkedIn](https://linkedin.com/in/abhiwagge) · [Portfolio](https://abhiwagge.com)
+MIT - see [LICENSE](LICENSE).
